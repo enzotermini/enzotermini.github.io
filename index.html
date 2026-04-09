@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enzo Termini — Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0f0f0f; color: #e8e8e8; font-family: system-ui, sans-serif; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; border-bottom: 0.5px solid #2a2a2a; flex-wrap: wrap; gap: 12px; }
+    .nav-logo { font-size: 15px; font-weight: 500; color: #e8e8e8; }
+    .nav-right { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { font-size: 13px; color: #888; text-decoration: none; margin-left: 20px; }
+    .social-icons { display: flex; gap: 10px; }
+    .social-icons a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0.5px solid #2a2a2a; border-radius: 8px; text-decoration: none; }
+    .social-icons svg { width: 14px; height: 14px; stroke: #888; fill: none; stroke-width: 1.5; }
+    .hero { padding: 64px 32px 56px; border-bottom: 0.5px solid #2a2a2a; }
+    .hero-tag { display: inline-block; font-size: 11px; color: #5DCAA5; background: #04342C; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+    .hero h1 { font-size: 38px; font-weight: 500; line-height: 1.2; color: #f0f0f0; margin-bottom: 16px; }
+    .hero h1 span { color: #5DCAA5; }
+    .hero p { font-size: 15px; color: #888; line-height: 1.7; max-width: 520px; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { background: #5DCAA5; color: #04342C; font-size: 13px; font-weight: 500; padding: 10px 22px; border-radius: 8px; text-decoration: none; }
+    .btn-secondary { background: transparent; color: #e8e8e8; font-size: 13px; padding: 10px 22px; border-radius: 8px; border: 0.5px solid #3a3a3a; text-decoration: none; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #2a2a2a; border-bottom: 0.5px solid #2a2a2a; }
+    .stat { background: #0f0f0f; padding: 24px 32px; }
+    .stat-num { font-size: 26px; font-weight: 500; color: #f0f0f0; margin-bottom: 4px; }
+    .stat-label { font-size: 12px; color: #666; }
+    .section { padding: 48px 32px; border-bottom: 0.5px solid #2a2a2a; }
+    .section-label { font-size: 11px; color: #5DCAA5; letter-spacing: 0.08em; margin-bottom: 24px; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .service-card { background: #181818; border: 0.5px solid #2a2a2a; border-radius: 8px; padding: 20px; }
+    .service-icon { width: 32px; height: 32px; background: #04342C; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .service-icon svg { width: 16px; height: 16px; stroke: #5DCAA5; fill: none; stroke-width: 1.5; }
+    .service-card h3 { font-size: 14px; font-weight: 500; color: #e8e8e8; margin-bottom: 6px; }
+    .service-card p { font-size: 12px; color: #666; line-height: 1.6; }
+    .projects { display: flex; flex-direction: column; gap: 12px; }
+    .project-card { background: #181818; border: 0.5px solid #2a2a2a; border-radius: 8px; padding: 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .project-info h3 { font-size: 14px; font-weight: 500; color: #e8e8e8; margin-bottom: 6px; }
+    .project-info p { font-size: 12px; color: #666; line-height: 1.6; max-width: 380px; }
+    .project-tag { font-size: 11px; color: #5DCAA5; background: #04342C; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+    .contact { padding: 48px 32px; text-align: center; }
+    .contact h2 { font-size: 22px; font-weight: 500; color: #f0f0f0; margin-bottom: 10px; }
+    .contact p { font-size: 14px; color: #666; margin-bottom: 24px; }
+    .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .contact-btn { background: #5DCAA5; color: #04342C; font-size: 13px; font-weight: 500; padding: 12px 28px; border-radius: 8px; text-decoration: none; }
+    .contact-btn-sec { background: transparent; color: #e8e8e8; font-size: 13px; padding: 12px 28px; border-radius: 8px; border: 0.5px solid #3a3a3a; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">Enzo Termini</span>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#servicios">servicios</a>
+        <a href="#proyectos">proyectos</a>
+        <a href="#contacto">contacto</a>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/enzotermini"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com/terminienzo/"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://github.com/enzotermini"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      </div>
+    </div>
+  </nav>
+  <div class="hero">
+    <span class="hero-tag">Ing. Industrial + Desarrollo Web</span>
+    <h1>Hola, soy Enzo.<br>Creo soluciones digitales<br>para <span>empresas reales.</span></h1>
+    <p>Combino mi formación en ingeniería industrial con desarrollo web para construir herramientas que mejoran la eficiencia operativa y el alcance de tu negocio.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://www.linkedin.com/in/enzotermini">Conectar en LinkedIn</a>
+      <a class="btn-secondary" href="https://github.com/enzotermini">Ver GitHub</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">Ing.</div><div class="stat-label">Industrial de base</div></div>
+    <div class="stat"><div class="stat-num">360°</div><div class="stat-label">Procesos + tecnología</div></div>
+    <div class="stat"><div class="stat-num">Web</div><div class="stat-label">+ Apps a medida</div></div>
+  </div>
+  <div id="servicios" class="section">
+    <div class="section-label">SERVICIOS</div>
+    <div class="services">
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><h3>Sitios web para empresas</h3><p>Presencia digital profesional orientada a captar clientes y comunicar valor real.</p></div>
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Dashboards de gestión</h3><p>Visualización de métricas e indicadores clave para decisiones más rápidas e informadas.</p></div>
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><h3>Apps de proceso interno</h3><p>Herramientas que automatizan flujos de trabajo y eliminan tareas repetitivas.</p></div>
+    </div>
+  </div>
+  <div id="proyectos" class="section">
+    <div class="section-label">PROYECTOS</div>
+    <div class="projects">
+      <div class="project-card"><div class="project-info"><h3>Sistema de seguimiento de producción</h3><p>Dashboard web para monitorear OEE y tiempos de ciclo en planta. Reemplaza planillas Excel con datos en tiempo real.</p></div><span class="project-tag">Ejemplo</span></div>
+      <div class="project-card"><div class="project-info"><h3>Sitio web para comercio local</h3><p>Presencia digital completa con catálogo de productos, horarios, ubicación y contacto directo por WhatsApp.</p></div><span class="project-tag">Ejemplo</span></div>
+      <div class="project-card"><div class="project-info"><h3>App de gestión de turnos</h3><p>Herramienta para que pequeñas empresas administren turnos, notifiquen clientes y reduzcan ausentismo.</p></div><span class="project-tag">Ejemplo</span></div>
+    </div>
+  </div>
+  <div id="contacto" class="contact">
+    <h2>¿Tenés un proyecto en mente?</h2>
+    <p>Hablemos sobre cómo puedo ayudarte a digitalizarlo.</p>
+    <div class="contact-links">
+      <a class="contact-btn" href="https://www.linkedin.com/in/enzotermini">Escribime en LinkedIn</a>
+      <a class="contact-btn-sec" href="https://www.instagram.com/terminienzo/">Instagram</a>
+      <a class="contact-btn-sec" href="https://github.com/enzotermini">GitHub</a>
+    </div>
+  </div>
+</body>
+</html>
